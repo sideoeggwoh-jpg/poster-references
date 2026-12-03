@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster References</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly, quick to read on a phone at a poster session
+   IDEA: a soil core — layered peat bands behind a clean reference card
+   PICTURE: stratified peat/water bands in the header
+   COLOUR and TYPE: peat brown, marsh water teal, sawgrass accent; Fraunces + Source Sans 3
+   LAYOUT: one column, header band, numbered reference cards with DOI + copy */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f2,#14110e);--ink:light-dark(#22190f,#efe7dc);--mute:light-dark(#6b5b49,#b5a693);--peat:#4a3320;--water:#1f6f78;--grass:light-dark(#8a7a2a,#c9b85a);--card:light-dark(#ffffff,#1e1914);--line:light-dark(#e6ddd0,#33291f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--water)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:relative;color:#f6efe4;background:var(--peat);overflow:hidden}
+.top svg{position:absolute;inset:0;width:100%;height:100%}
+.top .in{position:relative;max-width:760px;margin:0 auto;padding:clamp(40px,8vw,72px) max(5vw,18px) clamp(56px,10vw,92px)}
+.top h1{font-size:clamp(34px,7vw,50px)}
+.top p{margin:12px 0 0;max-width:34em;color:#e7dccb}
+</style>
+<header class="top">
+<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+<rect width="400" height="200" fill="#3b2817"/>
+<path d="M0 40 C80 30 160 55 240 42 S360 30 400 38 V200 H0Z" fill="#4a3320"/>
+<path d="M0 95 C90 85 170 108 260 96 S360 86 400 92 V200 H0Z" fill="#5a3f28"/>
+<path d="M0 140 C70 132 150 150 230 141 S350 130 400 138 V200 H0Z" fill="#1f6f78" opacity=".55"/>
+<path d="M0 172 C100 164 200 182 300 172 S380 166 400 170 V200 H0Z" fill="#1f6f78" opacity=".85"/>
+</svg>
+<div class="in">
+<h1>References</h1>
+<p>Peat collapse and saltwater intrusion in coastal wetlands. Tap a DOI to open the paper, or copy the full citation.</p>
+</div>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) max(5vw,18px) 56px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+.n{grid-row:span 3;font:600 28px/1 Fraunces,Georgia,serif;color:var(--grass)}
+.t{font-weight:600;font-size:18px;line-height:1.35}
+.m{color:var(--mute);font-size:16px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font:600 16px "Source Sans 3",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.act a{background:var(--water);color:#fff}
+.act button{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.act :focus-visible{outline:3px solid var(--grass);outline-offset:2px}
+.doi{overflow-wrap:anywhere;font-size:14px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;margin-top:28px}
+</style>
+<main>
+<ol id="list"></ol>
+<footer>Citations in APA style.</footer>
+</main>
+
+<script>
+{
+const refs=[
+ {a:"Chambers, L. G., Steinmuller, H. E., & Breithaupt, J. L.",y:"2019",t:"Toward a mechanistic understanding of “peat collapse” and its potential contribution to coastal wetland loss.",j:"Ecology, 100(7).",d:"10.1002/ecy.2720"},
+ {a:"Sirianni, M. J., Comas, X., Mount, G. J., Pierce, S., Coronado‑Molina, C., & Rudnick, D.",y:"2023",t:"Understanding peat soil deformation and mechanisms of peat collapse across a salinity gradient in the southwestern Everglades.",j:"Water Resources Research, 59(1).",d:"10.1029/2021wr029683"},
+ {a:"Wilson, B. J., Servais, S., Charles, S. P., Mazzei, V., Gaiser, E. E., Kominoski, J. S., Richards, J. H., & Troxler, T. G.",y:"2019",t:"Phosphorus alleviation of salinity stress: Effects of saltwater intrusion on an Everglades freshwater peat marsh.",j:"Ecology, e02672.",d:"10.1002/ecy.2672"}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const full=r=>`${r.a} (${r.y}). ${r.t} ${r.j} https://doi.org/${r.d}`;
+const list=document.getElementById("list");
+list.innerHTML=refs.map((r,i)=>`<li><div class="n">${i+1}</div>
+<div class="t">${esc(r.t)}</div>
+<div class="m">${esc(r.a)} (${r.y}). <em>${esc(r.j)}</em></div>
+<div><div class="doi">doi.org/${esc(r.d)}</div>
+<div class="act"><a href="https://doi.org/${esc(r.d)}" target="_blank" rel="noopener">Open paper</a>
+<button type="button" data-i="${i}">Copy citation</button></div></div></li>`).join("");
+list.addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-i]");if(!b)return;
+ try{await navigator.clipboard.writeText(full(refs[+b.dataset.i]));b.textContent="Copied"}
+ catch(err){b.textContent="Copy not allowed here"}
+ setTimeout(()=>{b.textContent="Copy citation"},1800);
+});
+}
+</script>
+</body>
+</html>
