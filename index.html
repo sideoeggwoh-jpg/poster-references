@@ -67,17 +67,20 @@ footer{color:var(--mute);font-size:14px;margin-top:28px}
 {
 const refs=[
  {a:"Chambers, L. G., Steinmuller, H. E., & Breithaupt, J. L.",y:"2019",t:"Toward a mechanistic understanding of “peat collapse” and its potential contribution to coastal wetland loss.",j:"Ecology, 100(7).",d:"10.1002/ecy.2720"},
+ {a:"Fitterman, D. V., & Deszcz-Pan, M.",y:"1999",t:"Geophysical mapping of saltwater intrusion in Everglades National Park.",j:"Third International Symposium on Ecohydraulics, Salt Lake City, UT.",u:"https://webarchive.library.unt.edu/eot2008/20080916120111/http://sofia.usgs.gov/publications/papers/geophysmap/index.html",ul:"USGS archived paper"},
  {a:"Sirianni, M. J., Comas, X., Mount, G. J., Pierce, S., Coronado‑Molina, C., & Rudnick, D.",y:"2023",t:"Understanding peat soil deformation and mechanisms of peat collapse across a salinity gradient in the southwestern Everglades.",j:"Water Resources Research, 59(1).",d:"10.1029/2021wr029683"},
  {a:"Wilson, B. J., Servais, S., Charles, S. P., Mazzei, V., Gaiser, E. E., Kominoski, J. S., Richards, J. H., & Troxler, T. G.",y:"2019",t:"Phosphorus alleviation of salinity stress: Effects of saltwater intrusion on an Everglades freshwater peat marsh.",j:"Ecology, e02672.",d:"10.1002/ecy.2672"}
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const full=r=>`${r.a} (${r.y}). ${r.t} ${r.j} https://doi.org/${r.d}`;
+const link=r=>r.d?`https://doi.org/${r.d}`:r.u;
+const label=r=>r.d?`doi.org/${r.d}`:r.ul;
+const full=r=>`${r.a} (${r.y}). ${r.t} ${r.j} ${link(r)}`;
 const list=document.getElementById("list");
 list.innerHTML=refs.map((r,i)=>`<li><div class="n">${i+1}</div>
 <div class="t">${esc(r.t)}</div>
 <div class="m">${esc(r.a)} (${r.y}). <em>${esc(r.j)}</em></div>
-<div><div class="doi">doi.org/${esc(r.d)}</div>
-<div class="act"><a href="https://doi.org/${esc(r.d)}" target="_blank" rel="noopener">Open paper</a>
+<div><div class="doi">${esc(label(r))}</div>
+<div class="act"><a href="${esc(link(r))}" target="_blank" rel="noopener">Open paper</a>
 <button type="button" data-i="${i}">Copy citation</button></div></div></li>`).join("");
 list.addEventListener("click",async e=>{
  const b=e.target.closest("button[data-i]");if(!b)return;
